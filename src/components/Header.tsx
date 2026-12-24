@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/#projects", label: "Projects", sections: ["projects"] },
   { href: "/#courses", label: "Courses", sections: ["courses"] },
   { href: "/blog", label: "Blog", sections: ["blog"] },
+  { href: "/tools", label: "Tools", sections: [] },
 ];
 
 const CONTACT_LINK = { href: "/#contact", label: "Contact" };
@@ -31,7 +32,7 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
-  // Hash links follow the scroll-spy on "/"; page links (Blog) also match their own route
+  // Hash links follow the scroll-spy on "/"; page links (Blog, Tools) also match their own route
   const isLinkActive = (link: (typeof NAV_LINKS)[number]) =>
     (pathname === "/" && link.sections.includes(activeSection)) ||
     (!link.href.includes("#") && pathname.startsWith(link.href));

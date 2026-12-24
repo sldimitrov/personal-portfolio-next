@@ -30,6 +30,7 @@ export async function GET() {
     "",
     `- [Home](${SITE_URL}): overview, background, skills and experience.`,
     `- [Blog](${absoluteUrl("blog")}): articles on fullstack development.`,
+    `- [Tools](${absoluteUrl("tools")}): web tools that run in the browser.`,
     `- [Contact](${absoluteUrl("contact")}): how to get in touch.`,
     "",
   ];
