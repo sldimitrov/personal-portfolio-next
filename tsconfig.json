@@ -25,7 +25,8 @@
       "@/data/*": ["data/*"],
       "@/assets/*": ["assets/*"],
       "@/lib/*": ["lib/*"],
-      "@/hooks/*": ["hooks/*"]
+      "@/hooks/*": ["hooks/*"],
+      "@/tools/*": ["tools/*"]
     }
   },
   "include": [

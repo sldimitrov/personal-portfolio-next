@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getSortedPosts } from "@/lib/posts";
 import { PROJECTS } from "@/data/projects";
+import { TOOLS } from "@/tools/registry";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
@@ -21,6 +22,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const tools = ["tools", ...TOOLS.map((tool) => `tools/${tool.slug}`)].map(
+    (path) => ({
+      url: `${baseUrl}/${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      lastModified: new Date(),
+    })
+  );
+
   const posts = await getSortedPosts();
 
   const blogPosts = posts.map((post) => ({
@@ -39,5 +49,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  return [...staticPages, ...caseStudies, ...blogPosts];
+  return [...staticPages, ...caseStudies, ...tools, ...blogPosts];
 }
